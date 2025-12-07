@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat          = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Status {
+  PENDING
+  DISETUJUI
+  DITOLAK
+}
+
+enum TipePengajuan {
+  SEPEDA_MOTOR
+  MOBIL
+  MULTIGUNA
+}
+
+model Pengajuan {
+  id                String   @id @default(cuid())
+  namaLengkap       String
+  tipePengajuan     TipePengajuan   // Sepeda Motor / Mobil / Multiguna
+  nominalPengajuan  Int
+  tenor             Int      // dalam bulan
+  pendapatanBulanan Int
+  catatan           String?
+  status            Status   @default(PENDING) // Pending/Disetujui/Ditolak
+  tagihanPerBulan   Int      // calculated field
+  tanggalPengajuan  DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@map("pengajuan")
+}
