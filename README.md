@@ -1,16 +1,6 @@
-# Sistem Pengajuan Pembiayaan - PT Capella Multidana
+# Sistem Pengajuan Pembiayaan
 
-Aplikasi internal tool untuk mencatat dan mengelola pengajuan kredit nasabah (kendaraan & multiguna).
-
-## Fitur Utama
-
-- ✅ Form pengajuan kredit nasabah
-- ✅ Tabel daftar pengajuan dengan status
-- ✅ Approve / Reject pengajuan dengan konfirmasi
-- ✅ Detail pengajuan dengan kalkulasi tagihan
-- ✅ Validasi otomatis sesuai aturan bisnis
-- ✅ Dark mode support
-- ✅ Toast notifications
+Homework dari PT Capella MultiDana.
 
 ## Tech Stack
 
@@ -115,8 +105,6 @@ File `.env` sudah disertakan dalam repository dengan konfigurasi default:
 DATABASE_URL="file:./dev.db"
 ```
 
-**Note**: Untuk production, sebaiknya gunakan database yang lebih robust (PostgreSQL/MySQL).
-
 ## Troubleshooting
 
 ### Error: Module not found '@prisma/client'
@@ -140,8 +128,3 @@ Ubah port dengan menjalankan:
 ```bash
 npm run dev -- -p 3001
 ```
-
-## Kontak
-
-Untuk pertanyaan lebih lanjut, hubungi:
-**juan.antonio@cmd.co.id**
